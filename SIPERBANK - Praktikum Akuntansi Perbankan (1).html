@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIPERBANK - Praktikum Akuntansi Perbankan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f6fa;--surf:#fff;--ink:#14202e;--mute:#5a6b7e;--pri:#0b4a8f;--pri2:#e4eefa;--line:#d3dde9;--ok:#13795b;--okbg:#e2f5ee;--bad:#b3261e;--badbg:#fdeceb;--head:#0b2f57;--headink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1621;--surf:#16222f;--ink:#e8eef5;--mute:#9db0c4;--pri:#6db0ff;--pri2:#1b2f46;--line:#2a3b4f;--ok:#5fd3ab;--okbg:#12342b;--bad:#ff8c84;--badbg:#3a1b19;--head:#091a2d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1621;--surf:#16222f;--ink:#e8eef5;--mute:#9db0c4;--pri:#6db0ff;--pri2:#1b2f46;--line:#2a3b4f;--ok:#5fd3ab;--okbg:#12342b;--bad:#ff8c84;--badbg:#3a1b19;--head:#091a2d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:10}
+header{background:var(--head);color:var(--headink);position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+.bar{max-width:920px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;letter-spacing:.5px;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--headink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+nav a[aria-current="page"]{background:var(--pri);color:#fff}
+nav a:focus-visible,button:focus-visible,label:focus-within{outline:3px solid #ffbf47;outline-offset:2px}
+main{max-width:920px;margin:auto;padding:20px 16px 48px}
+section[hidden]{display:none}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:.2em 0 .4em}
+h2{font-size:24px;margin:1.2em 0 .4em}h3{font-size:18px;margin:1em 0 .3em}
+p{max-width:70ch}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:600 16px Poppins,Arial,sans-serif;cursor:pointer;min-height:44px}
+.btn.alt{background:var(--pri2);color:var(--pri)}
+.hero{display:grid;gap:20px;grid-template-columns:1.1fr 1fr;align-items:center}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.ledger{font-family:"Courier New",monospace;font-size:14px;background:var(--surf);border:2px solid var(--pri);border-radius:6px;overflow:hidden}
+.ledger div{display:grid;grid-template-columns:1fr 92px 92px;padding:7px 10px;border-bottom:1px solid var(--line)}
+.ledger .h{background:var(--pri);color:#fff;font-weight:700}
+.ledger span:nth-child(n+2){text-align:right}
+.ledger .k span:first-child{padding-left:22px}
+.tgl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--pri2);color:var(--pri)}
+td.n,th.n{text-align:right}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:var(--surf)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer;min-height:44px}
+.opt input{margin-top:5px;width:18px;height:18px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--badbg);border-color:var(--bad)}
+.timer{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;z-index:5;display:flex;justify-content:space-between}
+.score{font-size:56px;font-weight:700;color:var(--pri);line-height:1}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:600;font-size:14px}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.no{background:var(--badbg);color:var(--bad)}
+footer{max-width:920px;margin:auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="bar"><span class="brand">SIPERBANK</span>
+<nav id="nav"><a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#studi-kasus">Studi Kasus</a><a href="#kuis">Kuis</a><a href="#penutup">Penutup</a></nav></div></header>
+<main>
+
+<section id="beranda">
+<div class="hero"><div>
+<h1>Berlatih mencatat transaksi bank, langkah demi langkah</h1>
+<p>SIPERBANK adalah media praktikum Akuntansi dan Keuangan Perbankan untuk siswa Kelas XI dan XII SMKN 2 Wajo. Pelajari alur tabungan, giro, dan kredit, latih jurnalnya, lalu uji pemahamanmu.</p>
+<p><b>Tujuan belajar:</b> menganalisis dan mencatat transaksi perbankan sesuai standar akuntansi, dengan target KKTP minimal 80%.</p>
+<button class="btn" onclick="location.hash='materi'">Mulai belajar</button></div>
+<div class="ledger" aria-label="Contoh jurnal: nasabah menyetor tunai ke tabungan">
+<div class="h"><span>Setoran tabungan</span><span>Debit</span><span>Kredit</span></div>
+<div><span>Kas</span><span>5.000.000</span><span></span></div>
+<div class="k"><span>Tabungan</span><span></span><span>5.000.000</span></div></div></div>
+</section>
+
+<section id="materi" hidden>
+<h1>Materi pokok</h1>
+<p>Bank mencatat dari sudut pandang bank. Dana nasabah di bank adalah kewajiban bank, sedangkan kredit yang diberikan adalah aset bank.</p>
+<div class="card"><h3>1. Tabungan</h3>
+<p>Setoran menambah kas bank dan menambah kewajiban kepada nasabah. Penarikan sebaliknya. Bunga tabungan adalah beban bank.</p>
+<div class="tgl"><table><tr><th>Transaksi</th><th>Debit</th><th>Kredit</th></tr>
+<tr><td>Nasabah menyetor tunai</td><td>Kas</td><td>Tabungan</td></tr>
+<tr><td>Nasabah menarik tunai</td><td>Tabungan</td><td>Kas</td></tr>
+<tr><td>Bank membayar bunga</td><td>Beban bunga</td><td>Tabungan</td></tr></table></div></div>
+<div class="card"><h3>2. Giro</h3>
+<p>Giro adalah simpanan yang dapat ditarik kapan saja dengan cek atau bilyet giro. Pencatatannya sama dengan tabungan, tetapi akunnya Giro.</p>
+<div class="tgl"><table><tr><th>Transaksi</th><th>Debit</th><th>Kredit</th></tr>
+<tr><td>Nasabah menyetor tunai ke giro</td><td>Kas</td><td>Giro</td></tr>
+<tr><td>Nasabah menarik tunai dari giro</td><td>Giro</td><td>Kas</td></tr></table></div></div>
+<div class="card"><h3>3. Kredit</h3>
+<p>Saat kredit dicairkan, aset bank bertambah. Saat nasabah mengangsur, pokok mengurangi kredit dan bunga menjadi pendapatan bank.</p>
+<div class="tgl"><table><tr><th>Transaksi</th><th>Debit</th><th>Kredit</th></tr>
+<tr><td>Pencairan kredit tunai</td><td>Kredit yang diberikan</td><td>Kas</td></tr>
+<tr><td>Angsuran pokok dan bunga</td><td>Kas</td><td>Kredit yang diberikan dan Pendapatan bunga</td></tr></table></div></div>
+<p><button class="btn" onclick="location.hash='studi-kasus'">Lanjut ke studi kasus</button></p>
+</section>
+
+<section id="studi-kasus" hidden>
+<h1>Studi kasus dan simulasi</h1>
+<p>Tulis dulu jurnalmu di buku catatan, lalu tekan tombol untuk melihat jawabannya.</p>
+<div id="kasus"></div>
+<p><button class="btn" onclick="location.hash='kuis'">Lanjut ke kuis</button></p>
+</section>
+
+<section id="kuis" hidden>
+<h1>Kuis evaluasi</h1>
+<div id="kuisIntro" class="card"><p>5 soal pilihan ganda, waktu 5 menit. Skor dinilai otomatis.</p><button class="btn" id="mulai">Mulai kuis</button></div>
+<div id="kuisBody" hidden>
+<div class="timer"><span>Sisa waktu</span><span id="tm">05:00</span></div>
+<div id="soal"></div>
+<button class="btn" id="kirim">Kirim jawaban</button></div>
+</section>
+
+<section id="penutup" hidden>
+<h1>Penutup dan rekap skor</h1>
+<div class="card" id="rekap"><p>Kamu belum mengerjakan kuis. Kerjakan kuis dulu untuk melihat skor.</p></div>
+<p>Pencatatan yang rapi dimulai dari memahami siapa yang berutang dan siapa yang berpiutang. Terus berlatih, setiap jurnal yang benar membuatmu semakin siap.</p>
+<div class="card"><h3>Profil pengembang</h3>
+<p>Dikembangkan oleh Yusniawan, S.M., Gr, guru Akuntansi dan Keuangan Perbankan SMKN 2 Wajo. Materi dibuat sendiri dari modul ajar guru. Ikon dan elemen visual mengikuti lisensi pendidikan.</p></div>
+<button class="btn" onclick="location.hash='beranda'">Kembali ke Beranda</button>
+</section>
+</main>
+<footer>SIPERBANK versi 1.0 · SMKN 2 Wajo</footer>
+
+<script>
+var KASUS=[
+{t:"Kasus 1: Setoran tabungan",s:"Tn. Andi menyetor tunai Rp5.000.000 ke rekening tabungannya. Catat jurnal di sisi bank.",j:[["Kas","5.000.000",""],["Tabungan","","5.000.000"]]},
+{t:"Kasus 2: Bunga tabungan",s:"Di akhir bulan, bank menghitung bunga tabungan Ibu Sari sebesar Rp20.000 dan menambahkannya ke saldo tabungan.",j:[["Beban bunga","20.000",""],["Tabungan","","20.000"]]},
+{t:"Kasus 3: Pencairan kredit",s:"Bank mencairkan kredit Rp10.000.000 kepada Pak Budi secara tunai.",j:[["Kredit yang diberikan","10.000.000",""],["Kas","","10.000.000"]]},
+{t:"Kasus 4: Angsuran kredit",s:"Pak Budi membayar angsuran tunai Rp1.200.000, terdiri atas pokok Rp1.000.000 dan bunga Rp200.000.",j:[["Kas","1.200.000",""],["Kredit yang diberikan","","1.000.000"],["Pendapatan bunga","","200.000"]]}
+];
+var SOAL=[
+{q:"Nasabah menyetor tunai Rp2.000.000 ke tabungan. Jurnal di bank adalah...",o:["Kas (D) dan Tabungan (K)","Tabungan (D) dan Kas (K)","Kas (D) dan Giro (K)","Beban bunga (D) dan Tabungan (K)"],a:0},
+{q:"Bank membayar bunga tabungan nasabah Rp15.000. Jurnal di bank adalah...",o:["Tabungan (D) dan Kas (K)","Kas (D) dan Pendapatan bunga (K)","Beban bunga (D) dan Tabungan (K)","Kredit yang diberikan (D) dan Tabungan (K)"],a:2},
+{q:"Nasabah giro menarik tunai Rp3.000.000. Jurnal di bank adalah...",o:["Kas (D) dan Giro (K)","Giro (D) dan Kas (K)","Giro (D) dan Tabungan (K)","Kas (D) dan Beban bunga (K)"],a:1},
+{q:"Bank mencairkan kredit tunai Rp10.000.000. Jurnal di bank adalah...",o:["Kas (D) dan Kredit yang diberikan (K)","Beban bunga (D) dan Kas (K)","Kas (D) dan Pendapatan bunga (K)","Kredit yang diberikan (D) dan Kas (K)"],a:3},
+{q:"Nasabah mengangsur kredit tunai Rp1.200.000 (pokok Rp1.000.000, bunga Rp200.000). Jurnal di bank adalah...",o:["Kas 1.200.000 (D); Kredit yang diberikan 1.000.000 dan Pendapatan bunga 200.000 (K)","Kas 1.200.000 (D); Kredit yang diberikan 1.200.000 (K)","Kredit yang diberikan 1.000.000 dan Beban bunga 200.000 (D); Kas 1.200.000 (K)","Kas 1.000.000 (D); Pendapatan bunga 1.000.000 (K)"],a:0}
+];
+var HAL=["beranda","materi","studi-kasus","kuis","penutup"];
+function $(i){return document.getElementById(i)}
+function route(){var h=(location.hash||"#beranda").slice(1);if(HAL.indexOf(h)<0)h="beranda";
+HAL.forEach(function(x){$(x).hidden=x!==h});
+document.querySelectorAll("#nav a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+
+// Studi kasus
+$("kasus").innerHTML=KASUS.map(function(k,i){return '<div class="card"><h3>'+k.t+'</h3><p>'+k.s+'</p><button class="btn alt" data-k="'+i+'">Lihat jurnal</button><div id="j'+i+'" hidden class="ledger" style="margin-top:12px"><div class="h"><span>Akun</span><span>Debit</span><span>Kredit</span></div>'+k.j.map(function(r){return '<div class="'+(r[1]?"":"k")+'"><span>'+r[0]+'</span><span>'+r[1]+'</span><span>'+r[2]+'</span></div>'}).join("")+'</div></div>'}).join("");
+document.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){var e=$("j"+b.dataset.k);e.hidden=!e.hidden;b.textContent=e.hidden?"Lihat jurnal":"Sembunyikan jurnal"}});
+
+// Kuis
+var sisa=300,iv=null,skor=null,jw=[];
+function fmt(s){return ("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2)}
+function bangun(){$("soal").innerHTML=SOAL.map(function(s,i){return '<div class="q"><b>'+(i+1)+'. '+s.q+'</b>'+s.o.map(function(o,j){return '<label class="opt" id="o'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"><span><b>'+"ABCD"[j]+'.</b> '+o+'</span></label>'}).join("")+'<div id="p'+i+'"></div></div>'}).join("")}
+$("mulai").onclick=function(){$("kuisIntro").hidden=true;$("kuisBody").hidden=false;sisa=300;$("tm").textContent=fmt(sisa);bangun();$("kirim").disabled=false;$("kirim").textContent="Kirim jawaban";$("kirim").onclick=selesai;
+clearInterval(iv);iv=setInterval(function(){sisa--;$("tm").textContent=fmt(sisa);if(sisa<=0)selesai()},1000)};
+$("kirim").onclick=selesai;
+function selesai(){clearInterval(iv);$("kirim").disabled=true;var b=0;jw=[];
+SOAL.forEach(function(s,i){var c=document.querySelector('input[name="q'+i+'"]:checked');var v=c?+c.value:-1;jw.push(v);if(v===s.a)b++;
+for(var j=0;j<s.o.length;j++){var l=$("o"+i+"_"+j);if(j===s.a)l.classList.add("ok");else if(j===v)l.classList.add("no");l.querySelector("input").disabled=true}
+$("p"+i).innerHTML='<p>'+(v===s.a?"Benar.":"Jawaban yang tepat: "+"ABCD"[s.a]+".")+'</p>'});
+skor=Math.round(b/SOAL.length*100);
+try{localStorage.setItem("siperbank_skor",String(skor))}catch(e){}
+tampil(b);var k=$("kirim");k.disabled=false;k.textContent="Lihat skor";k.onclick=function(){location.hash="penutup"}}
+function tampil(b){var lulus=skor>=80;$("rekap").innerHTML='<div class="score">'+skor+'</div><p>'+b+' dari '+SOAL.length+' soal benar</p><span class="pill '+(lulus?"ok":"no")+'">'+(lulus?"Mencapai KKTP (minimal 80)":"Belum mencapai KKTP, ayo ulangi materi")+'</span><p><button class="btn alt" onclick="location.hash=\'materi\'">Ulangi materi</button> <button class="btn alt" id="ulang">Ulangi kuis</button></p>';
+$("ulang").onclick=function(){location.hash="kuis";$("kuisBody").hidden=true;$("kuisIntro").hidden=false}}
+</script>
+</body>
+</html>
